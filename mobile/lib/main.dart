@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'screens/login_screen.dart';
 
 void main() {
   runApp(const BeaconApp());
@@ -12,10 +13,7 @@ class BeaconApp extends StatelessWidget {
     return MaterialApp(
       title: 'Beacon',
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Beacon')),
-        body: const Center(child: Text('Hello Beacon')),
-      ),
+      home: const LoginScreen(),
     );
   }
 }
