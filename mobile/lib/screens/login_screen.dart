@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_color.dart';
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -13,7 +15,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0B1230),
+      backgroundColor: AppColors.bgPage,
       body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -29,14 +31,14 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: 44,
                         height: 44,
                         decoration: const BoxDecoration(
-                          color: Color(0xFF111836),
+                          color: AppColors.bgSurface,
                           shape: BoxShape.circle,
                         ),
                         child: IconButton(
                           onPressed: () {},
                           icon: const Icon(
                             Icons.arrow_back,
-                            color: Color(0xFFEAF2FF),
+                            color: AppColors.textPrimary,
                             size: 20,
                           ),
                         ),
@@ -49,13 +51,13 @@ class _LoginScreenState extends State<LoginScreen> {
                         children: const [
                           Icon(
                             Icons.location_on,
-                            color: Color(0xFF7FDBE6),
+                            color: AppColors.textBrand,
                             size: 32,
                           ),
                           Text(
                             'Beacon',
                             style: TextStyle(
-                              color: Color(0xFFEAF2FF),
+                              color: AppColors.textPrimary,
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                             ),
@@ -66,7 +68,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       const Text(
                         'Welcome back',
                         style: TextStyle(
-                          color: Color(0xFFEAF2FF),
+                          color: AppColors.textPrimary,
                           fontSize: 32,
                           fontWeight: FontWeight.bold,
                           letterSpacing: -1,
@@ -76,7 +78,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       const Text(
                         "Log in to see what's happening around you tonight.",
                         style: TextStyle(
-                          color: Color(0xFFA9B8D6),
+                          color: AppColors.textSecondary,
                           fontSize: 15,
                           fontWeight: FontWeight.w500,
                         ),
@@ -85,7 +87,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       const Text(
                         'Email',
                         style: TextStyle(
-                          color: Color(0xFFA9B8D6),
+                          color: AppColors.textSecondary,
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                         ),
@@ -94,32 +96,34 @@ class _LoginScreenState extends State<LoginScreen> {
                       TextField(
                         keyboardType: TextInputType.emailAddress,
                         style: const TextStyle(
-                          color: Color(0xFFEAF2FF),
+                          color: AppColors.textPrimary,
                           fontSize: 15,
                         ),
                         decoration: InputDecoration(
                           hintText: 'user@gmail.com',
-                          hintStyle: const TextStyle(color: Color(0xFF6F7FA3)),
+                          hintStyle: const TextStyle(
+                            color: AppColors.textTertiary,
+                          ),
                           prefixIcon: const Icon(
                             Icons.email_outlined,
-                            color: Color(0xFFA9B8D6),
+                            color: AppColors.textSecondary,
                             size: 20,
                           ),
                           filled: true,
-                          fillColor: const Color(0xFF111836),
+                          fillColor: AppColors.bgSurface,
                           contentPadding: const EdgeInsets.symmetric(
                             vertical: 17,
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(16),
                             borderSide: const BorderSide(
-                              color: Color(0xFF22305A),
+                              color: AppColors.borderDefault,
                             ),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(16),
                             borderSide: const BorderSide(
-                              color: Color(0xFF7FDBE6),
+                              color: AppColors.textBrand,
                               width: 1.5,
                             ),
                           ),
@@ -129,7 +133,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       const Text(
                         'Password',
                         style: TextStyle(
-                          color: Color(0xFFA9B8D6),
+                          color: AppColors.textSecondary,
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                         ),
@@ -138,15 +142,17 @@ class _LoginScreenState extends State<LoginScreen> {
                       TextField(
                         obscureText: _obscure,
                         style: const TextStyle(
-                          color: Color(0xFFEAF2FF),
+                          color: AppColors.textPrimary,
                           fontSize: 15,
                         ),
                         decoration: InputDecoration(
                           hintText: 'Your password',
-                          hintStyle: const TextStyle(color: Color(0xFF6F7FA3)),
+                          hintStyle: const TextStyle(
+                            color: AppColors.textTertiary,
+                          ),
                           prefixIcon: const Icon(
                             Icons.lock_outline,
-                            color: Color(0xFFA9B8D6),
+                            color: AppColors.textSecondary,
                             size: 20,
                           ),
                           suffixIcon: IconButton(
@@ -159,25 +165,25 @@ class _LoginScreenState extends State<LoginScreen> {
                               _obscure
                                   ? Icons.visibility_outlined
                                   : Icons.visibility_off_outlined,
-                              color: const Color(0xFFA9B8D6),
+                              color: AppColors.textSecondary,
                               size: 20,
                             ),
                           ),
                           filled: true,
-                          fillColor: const Color(0xFF111836),
+                          fillColor: AppColors.bgSurface,
                           contentPadding: const EdgeInsets.symmetric(
                             vertical: 17,
                           ),
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(16),
                             borderSide: const BorderSide(
-                              color: Color(0xFF22305A),
+                              color: AppColors.borderDefault,
                             ),
                           ),
                           focusedBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(16),
                             borderSide: const BorderSide(
-                              color: Color(0xFF7FDBE6),
+                              color: AppColors.textBrand,
                               width: 1.5,
                             ),
                           ),
@@ -191,7 +197,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           child: const Text(
                             'Forgot password?',
                             style: TextStyle(
-                              color: Color(0xFF7FDBE6),
+                              color: AppColors.textBrand,
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
                             ),
@@ -205,8 +211,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: ElevatedButton(
                           onPressed: () {},
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF2F6FDB),
-                            foregroundColor: Colors.white,
+                            backgroundColor: AppColors.bgBrand,
+                            foregroundColor: AppColors.textOnBrand,
                             shape: const StadiumBorder(),
                             textStyle: const TextStyle(
                               fontSize: 15,
@@ -220,15 +226,19 @@ class _LoginScreenState extends State<LoginScreen> {
                       const Row(
                         spacing: 12,
                         children: [
-                          Expanded(child: Divider(color: Color(0xFF22305A))),
+                          Expanded(
+                            child: Divider(color: AppColors.borderDefault),
+                          ),
                           Text(
                             'or continue with',
                             style: TextStyle(
-                              color: Color(0xFF6F7FA3),
+                              color: AppColors.textTertiary,
                               fontSize: 13,
                             ),
                           ),
-                          Expanded(child: Divider(color: Color(0xFF22305A))),
+                          Expanded(
+                            child: Divider(color: AppColors.borderDefault),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 20),
@@ -239,10 +249,10 @@ class _LoginScreenState extends State<LoginScreen> {
                             child: OutlinedButton(
                               onPressed: () {},
                               style: OutlinedButton.styleFrom(
-                                backgroundColor: const Color(0xFF111836),
-                                foregroundColor: const Color(0xFFEAF2FF),
+                                backgroundColor: AppColors.bgSurface,
+                                foregroundColor: AppColors.textPrimary,
                                 side: const BorderSide(
-                                  color: Color(0xFF22305A),
+                                  color: AppColors.borderDefault,
                                 ),
                                 shape: const StadiumBorder(),
                                 minimumSize: const Size.fromHeight(54),
@@ -258,10 +268,10 @@ class _LoginScreenState extends State<LoginScreen> {
                             child: OutlinedButton(
                               onPressed: () {},
                               style: OutlinedButton.styleFrom(
-                                backgroundColor: const Color(0xFF111836),
-                                foregroundColor: const Color(0xFFEAF2FF),
+                                backgroundColor: AppColors.bgSurface,
+                                foregroundColor: AppColors.textPrimary,
                                 side: const BorderSide(
-                                  color: Color(0xFF22305A),
+                                  color: AppColors.borderDefault,
                                 ),
                                 shape: const StadiumBorder(),
                                 minimumSize: const Size.fromHeight(54),
@@ -283,7 +293,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           const Text(
                             'New to Beacon?',
                             style: TextStyle(
-                              color: Color(0xFFA9B8D6),
+                              color: AppColors.textSecondary,
                               fontSize: 15,
                               fontWeight: FontWeight.normal,
                             ),
@@ -293,7 +303,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             child: const Text(
                               'Create account',
                               style: TextStyle(
-                                color: Color(0xFF7FDBE6),
+                                color: AppColors.textBrand,
                                 fontSize: 15,
                                 fontWeight: FontWeight.bold,
                               ),
