@@ -8,7 +8,7 @@ class LoginScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFF0B1230),
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -46,8 +46,9 @@ class LoginScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              Text(
-                'Welcome Back',
+              const SizedBox(height: 10),
+              const Text(
+                'Welcome back',
                 style: TextStyle(
                   color: Color(0xFFEAF2FF),
                   fontSize: 32,
@@ -55,12 +56,92 @@ class LoginScreen extends StatelessWidget {
                   letterSpacing: -1,
                 ),
               ),
-              Text(
-                "Log in to see what's happening around you tonight",
+              const SizedBox(height: 10),
+              const Text(
+                "Log in to see what's happening around you tonight.",
                 style: TextStyle(
                   color: Color(0xFFA9B8D6),
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
+                ),
+              ),
+              const SizedBox(height: 20),
+              const Text(
+                'Email',
+                style: TextStyle(
+                  color: Color(0xFFA9B8D6),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                keyboardType: TextInputType.emailAddress,
+                style: const TextStyle(color: Color(0xFFEAF2FF), fontSize: 15),
+                decoration: InputDecoration(
+                  hintText: 'user@gmail.com',
+                  hintStyle: const TextStyle(color: Color(0xFF6F7FA3)),
+                  prefixIcon: const Icon(
+                    Icons.email_outlined,
+                    color: Color(0xFFA9B8D6),
+                    size: 20,
+                  ),
+                  filled: true,
+                  fillColor: const Color(0xFF111836),
+                  contentPadding: const EdgeInsets.symmetric(vertical: 17),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: const BorderSide(color: Color(0xFF22305A)),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: BorderSide(
+                      color: Color(0xFF7FDBE6),
+                      width: 1.5,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              const Text(
+                'Password',
+                style: TextStyle(
+                  color: Color(0xFFA9B8D6),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                obscureText: true,
+                style: const TextStyle(color: Color(0xFFEAF2FF), fontSize: 15),
+                decoration: InputDecoration(
+                  hintText: 'Your password',
+                  hintStyle: const TextStyle(color: Color(0xFF6F7FA3)),
+                  prefixIcon: const Icon(
+                    Icons.lock_outline,
+                    color: Color(0xFFA9B8D6),
+                    size: 20,
+                  ),
+                  suffixIcon: const Icon(
+                    Icons.visibility_outlined,
+                    color: Color(0xFFA9B8D6),
+                    size: 20,
+                  ),
+                  filled: true,
+                  fillColor: const Color(0xFF111836),
+                  contentPadding: const EdgeInsets.symmetric(vertical: 17),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: const BorderSide(color: Color(0xFF22305A)),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    borderSide: const BorderSide(
+                      color: Color(0xFF7FDBE6),
+                      width: 1.5,
+                    ),
+                  ),
                 ),
               ),
             ],
