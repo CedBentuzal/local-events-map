@@ -31,11 +31,13 @@ class LoginScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                spacing: 8,
                 children: const [
                   Icon(Icons.location_on, color: Color(0xFF7FDBE6), size: 32),
-                  SizedBox(width: 8),
                   Text(
-                    'Welcome to beacon',
+                    'Beacon',
                     style: TextStyle(
                       color: Color(0xFFEAF2FF),
                       fontSize: 20,
@@ -43,6 +45,23 @@ class LoginScreen extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
+              Text(
+                'Welcome Back',
+                style: TextStyle(
+                  color: Color(0xFFEAF2FF),
+                  fontSize: 32,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: -1,
+                ),
+              ),
+              Text(
+                "Log in to see what's happening around you tonight",
+                style: TextStyle(
+                  color: Color(0xFFA9B8D6),
+                  fontSize: 15,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             ],
           ),
