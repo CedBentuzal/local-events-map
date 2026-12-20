@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  bool _obscure = true;
 
   @override
   Widget build(BuildContext context) {
@@ -95,7 +102,7 @@ class LoginScreen extends StatelessWidget {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(16),
-                    borderSide: BorderSide(
+                    borderSide: const BorderSide(
                       color: Color(0xFF7FDBE6),
                       width: 1.5,
                     ),
@@ -113,7 +120,7 @@ class LoginScreen extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               TextField(
-                obscureText: true,
+                obscureText: _obscure,
                 style: const TextStyle(color: Color(0xFFEAF2FF), fontSize: 15),
                 decoration: InputDecoration(
                   hintText: 'Your password',
@@ -123,10 +130,19 @@ class LoginScreen extends StatelessWidget {
                     color: Color(0xFFA9B8D6),
                     size: 20,
                   ),
-                  suffixIcon: const Icon(
-                    Icons.visibility_outlined,
-                    color: Color(0xFFA9B8D6),
-                    size: 20,
+                  suffixIcon: IconButton(
+                    onPressed: () {
+                      setState(() {
+                        _obscure = !_obscure;
+                      });
+                    },
+                    icon: Icon(
+                      _obscure
+                          ? Icons.visibility_outlined
+                          : Icons.visibility_off_outlined,
+                      color: const Color(0xFFA9B8D6),
+                      size: 20,
+                    ),
                   ),
                   filled: true,
                   fillColor: const Color(0xFF111836),
