@@ -14,7 +14,8 @@ class BeaconApp extends StatelessWidget {
     return MaterialApp(
       title: 'Beacon',
       debugShowCheckedModeBanner: false,
-      home: LoginScreen(),
+      home: const LoginScreen(),
+      theme: ThemeData(fontFamily: 'Quicksand'),
     );
   }
 }
